@@ -5,6 +5,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import axios from 'axios';
 import './Dietc.css'; // CSS for navbar and food history
 import logo from './assets/Eatopia.png';
+import API_BASE_URL from './config';
 
 function FoodHistoryByDate() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,7 +32,7 @@ function FoodHistoryByDate() {
     try {
       const formattedDate = formatLocalDate(date);
       const response = await axios.get(
-        `http://localhost:8000/api/food-history?userId=${userId}&date=${formattedDate}`,
+        `${API_BASE_URL}/api/food-history?userId=${userId}&date=${formattedDate}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -50,7 +51,7 @@ function FoodHistoryByDate() {
     if (!userId || !token) return;
     try {
       const response = await axios.get(
-        `http://localhost:8000/api/auth/user/${userId}`,
+        `${API_BASE_URL}/api/auth/user/${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -68,7 +69,7 @@ function FoodHistoryByDate() {
     if (!window.confirm('Are you sure you want to delete this food item?')) return;
     try {
       await axios.delete(
-        `http://localhost:8000/api/food-history/${id}`,
+        `${API_BASE_URL}/api/food-history/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -200,7 +201,7 @@ function FoodHistoryByDate() {
             <div key={index} className="food-card">
               {item.imageUrl && (
                 <img
-                  src={`http://localhost:8000${item.imageUrl}`}
+                  src={`${API_BASE_URL}${item.imageUrl}`}
                   alt={item.foodName}
                   className="food-img"
                 />

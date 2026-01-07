@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Textc.css';
 import logo from './assets/Eatopia.png';
+import API_BASE_URL from './config';
 
 // Dummy Gemini Nutrition Fetcher
 const fetchNutritionFromGemini = async (foodItem, analysisMode) => {
@@ -13,7 +14,7 @@ const fetchNutritionFromGemini = async (foodItem, analysisMode) => {
       throw new Error("User ID is not available. Please log in again.");
     }
 
-    const response = await fetch("http://localhost:8000/api/gemini", {
+    const response = await fetch(`${API_BASE_URL}/api/gemini`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -190,7 +191,7 @@ const FoodSelector = () => {
 
     try {
       const token = localStorage.getItem("authToken");
-      const response = await fetch('http://localhost:8000/api/food-history/add', {
+      const response = await fetch(`${API_BASE_URL}/api/food-history/add`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

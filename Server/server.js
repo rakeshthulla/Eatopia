@@ -20,7 +20,10 @@ const PORT = process.env.PORT || 8000;
 const authenticate = require('./middleware/authenticate');
 
 // ======= MIDDLEWARE =======
-app.use(cors());
+app.use(cors({
+  origin: ['https://eatopia-rosy.vercel.app', 'http://localhost:3000'],
+  credentials: true
+}));
 app.use(express.json({ limit: '10mb' })); // Allows large base64 images
 
 app.use(session({

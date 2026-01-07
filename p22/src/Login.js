@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './Login.css';
+import API_BASE_URL from './config';
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -52,7 +53,7 @@ const LoginPage = () => {
       }
 
       // Send login request to the backend
-      const res = await axios.post('http://localhost:8000/api/auth/login', formData);
+      const res = await axios.post(`${API_BASE_URL}/api/auth/login`, formData);
 
       // Validate response
       if (!res.data.token || !res.data.userId) {
@@ -74,7 +75,7 @@ const LoginPage = () => {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = 'http://localhost:8000/api/auth/google'; // // Redirect to Google login
+    window.location.href = `${API_BASE_URL}/api/auth/google`; // Redirect to Google login
   };
 
   return (
@@ -170,7 +171,7 @@ const LoginPage = () => {
           <div className="social-login">
             <div className="social-buttons">
               <a
-                href="http://localhost:8000/api/auth/google"
+                href={`${API_BASE_URL}/api/auth/google`}
                 className="social-button google-button"
                 onClick={handleGoogleLogin}
               >

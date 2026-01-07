@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiCamera, FiX, FiUpload } from "react-icons/fi";
 import logo from './assets/Eatopia.png';
+import API_BASE_URL from './config';
 
 const ImageUpload = () => {
   const [preview, setPreview] = useState(null);
@@ -78,7 +79,7 @@ const ImageUpload = () => {
 
     try {
       const token = localStorage.getItem("authToken");
-      const response = await fetch("http://localhost:8000/api/food-history/add", {
+      const response = await fetch(`${API_BASE_URL}/api/food-history/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -134,7 +135,7 @@ const ImageUpload = () => {
       const formData = new FormData();
       formData.append("image", selectedImage);
 
-      const res = await fetch("http://localhost:8000/api/upload", {
+      const res = await fetch(`${API_BASE_URL}/api/upload`, {
         method: "POST",
         body: formData,
       });

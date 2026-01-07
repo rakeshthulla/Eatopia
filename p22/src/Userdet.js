@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
   import { useNavigate } from 'react-router-dom';
   import { Link, useLocation } from 'react-router-dom';
   import logo from './assets/Eatopia.png';
+  import API_BASE_URL from './config';
 
   const Navbar = () => {
     const [showNavbar, setShowNavbar] = useState(true);
@@ -68,14 +69,14 @@ import React, { useState, useEffect } from 'react';
       const fetchData = async () => {
         try {
           const userRes = await axios.get(
-            `http://localhost:8000/api/auth/user/${userId}`,
+            `${API_BASE_URL}/api/auth/user/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
           );
           setUserData(userRes.data);
           console.log("User data retrieved:", userRes.data); // <-- Add this line
 
           const goalRes = await axios.get(
-            `http://localhost:8000/api/goal/user/${userId}`,
+            `${API_BASE_URL}/api/goal/user/${userId}`,
             { headers: { Authorization: `Bearer ${token}` } }
           );
           setGoalData(goalRes.data);
@@ -194,7 +195,7 @@ import React, { useState, useEffect } from 'react';
         }
 
         await axios.put(
-          `http://localhost:8000/api/auth/user/${userId}`,
+          `${API_BASE_URL}/api/auth/user/${userId}`,
           {
             username: editData.username,
             gender: editData.gender,
@@ -208,7 +209,7 @@ import React, { useState, useEffect } from 'react';
         );
 
         await axios.put(
-          `http://localhost:8000/api/goal/${userId}`,
+          `${API_BASE_URL}/api/goal/${userId}`,
           {
             goal: editData.goal,
             currentWeight: parseFloat(editData.currentWeight),
@@ -227,13 +228,13 @@ import React, { useState, useEffect } from 'react';
 
         // Fetch updated user and goal data
         const userRes = await axios.get(
-  `http://localhost:8000/api/auth/user/${userId}`,
+  `${API_BASE_URL}/api/auth/user/${userId}`,
   { headers: { Authorization: `Bearer ${token}` } }
 );
 setUserData(userRes.data);
 
 const goalRes = await axios.get(
-  `http://localhost:8000/api/goal/user/${userId}`,
+  `${API_BASE_URL}/api/goal/user/${userId}`,
   { headers: { Authorization: `Bearer ${token}` } }
 );
 setGoalData(goalRes.data);

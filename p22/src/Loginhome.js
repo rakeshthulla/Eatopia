@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Loginhome.css";
 import logo from './assets/Eatopia.png';
+import API_BASE_URL from './config';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ const Navbar = () => {
       if (!userId || !token) return;
       try {
         const res = await axios.get(
-          `http://localhost:8000/api/auth/user/${userId}`,
+          `${API_BASE_URL}/api/auth/user/${userId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

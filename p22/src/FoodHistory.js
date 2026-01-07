@@ -159,7 +159,7 @@ const fetchFoodItems = async (date) => {
 
   try {
     const formattedDate = date.toISOString().split('T')[0]; // Format date as yyyy-mm-dd
-    const response = await axios.get(`http://localhost:8000/api/food-history?userId=${userId}&date=${formattedDate}`);
+    const response = await axios.get(`${API_BASE_URL}/api/food-history?userId=${userId}&date=${formattedDate}`);
     setFoodItems(response.data);
   } catch (error) {
     console.error('Error fetching food items:', error);

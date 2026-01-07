@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Goal.css';
+import API_BASE_URL from './config';
 
 const GoalWeightWizard = () => {
   const navigate = useNavigate();
@@ -213,7 +214,7 @@ const GoalWeightWizard = () => {
       cleanedData.foodPreferences = formData.foodPreferences.join(', ');
 
       try {
-        const response = await fetch("http://localhost:8000/api/goal", {
+        const response = await fetch(`${API_BASE_URL}/api/goal`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
