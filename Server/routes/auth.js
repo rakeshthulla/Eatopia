@@ -143,13 +143,13 @@ router.get(
     const token = jwt.sign({ userId: req.user._id }, process.env.JWT_SECRET, {
       expiresIn: '7d'
     });
-    res.redirect(`http://localhost:3000/Loginhome?token=${token}&userId=${req.user._id}`);
+    res.redirect(`https://eatopia-rosy.vercel.app/Loginhome?token=${token}&userId=${req.user._id}`);
   }
 );
 
 // Optional: Handle unauthorized users
 router.get('/google/unauthorized', (req, res) => {
-  res.redirect('http://localhost:3000/login?error=Email not registered');
+  res.redirect('https://eatopia-rosy.vercel.app/login?error=Email not registered');
 });
 
 module.exports = router;
